@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+.pytest_cache/
+data/bharat_jyotisha.db
+data/personal_ai/
+data/logs/
+data/backups/
+data/models/

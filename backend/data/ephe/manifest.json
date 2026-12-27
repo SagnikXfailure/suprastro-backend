@@ -1,0 +1,20 @@
+{
+  "version": "2.10",
+  "source": "https://github.com/aloistr/swisseph/tree/master/ephe",
+  "supported_date_range": {
+    "start_year": 1800,
+    "end_year": 2399
+  },
+  "files": {
+    "sepl_18.se1": {
+      "size": 864591,
+      "sha256": "9f057b316b1890a7f9340d0bf92db96edbab4939dbcc54762b62f6a70a059eb0",
+      "date_range": "1800-2399 CE"
+    },
+    "semo_18.se1": {
+      "size": 1304771,
+      "sha256": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+      "date_range": "1800-2399 CE"
+    }
+  }
+}

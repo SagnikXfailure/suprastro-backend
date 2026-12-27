@@ -1,0 +1,1173 @@
+INDIAN JYOTISHA KNOWLEDGE BASE
+Version: 1.0
+Format: UTF-8 plain text; record-oriented; intended as a foundational reference dataset for an astrology application
+Created: 24 December 2026
+
+======================================================================
+0. IMPORTANT SCOPE, EPISTEMIC STATUS, AND DATA POLICY
+======================================================================
+
+This file is a broad foundation, NOT an exhaustive transcription of every Indian astrological text, lineage, regional almanac, commentary, ritual manual, or living practice. No single universally accepted Indian astrology rulebook exists. Traditions differ in calculation methods, interpretive rules, house systems, ayanamsa, dasha systems, names, and regional customs.
+
+Use the term JYOTISHA (ज्योतिष) for the historical knowledge tradition. It contains multiple domains:
+- GAṆITA / SIDDHĀNTA: mathematical astronomy, calendars, and computation of celestial positions and time.
+- SAṂHITĀ: natural/collective astrology and omen traditions.
+- HORĀ / PHALITA: horoscope-based interpretation and prediction.
+- JĀTAKA: natal astrology.
+- PRAŚNA: horary/question astrology.
+- MUHŪRTA: electional timing.
+- TAJIKA: an Indo-Persianate annual/horary tradition.
+- NIMITTA and related omen traditions: signs and portents; classifications vary by text.
+
+Do not describe all astrology as experimentally established science. Astronomical position and calendar calculations can be computed and checked against astronomical data. Traditional interpretations that infer personality, health, marriage, wealth, or future events from charts are cultural and historical systems; they have not been established as reliably predictive by modern scientific evidence. The app must present interpretations as traditional readings, not guaranteed facts or diagnoses.
+
+DATA CONFIDENCE LABELS
+- HISTORICAL: supported by historical/textual scholarship or an identifiable primary text.
+- COMPUTATIONAL: mathematical/astronomical quantity with a reproducible definition, provided the ephemeris and conventions are specified.
+- TRADITIONAL-COMMON: common in a major Jyotisha school, but not universal.
+- SCHOOL-SPECIFIC: valid only within a named lineage, text, or calculation convention.
+- DISPUTED: significant disagreements exist between authorities or modern practitioners.
+- MODERN-ADAPTATION: a later or contemporary extension; do not project it onto all historical sources.
+
+RECOMMENDED APP PRINCIPLES
+1. Store the source school and calculation convention with every computed chart and interpretation.
+2. Never hard-code one ayanāṃśa, house system, dasha, node method, or regional calendar as universal.
+3. Keep raw astronomical data separate from interpretive statements.
+4. Store exact birth time, timezone, latitude, longitude, and source/accuracy of birth time.
+5. Preserve the original Sanskrit term, transliteration, local-language display name, and English gloss separately.
+6. Give every rule a provenance record: text, chapter/verse or page, edition/translation, and confidence label.
+7. Do not issue medical, legal, financial, or safety decisions from astrological rules.
+
+======================================================================
+1. CORE TAXONOMY
+======================================================================
+
+[RECORD]
+id=domain.ganita
+ type=domain
+name=Gaṇita Jyotiṣa
+name_en=Mathematical astronomy and calculation
+summary=Computational branch concerned with time, calendars, celestial longitudes, rising signs, and astronomical phenomena.
+confidence=HISTORICAL; COMPUTATIONAL
+[/RECORD]
+
+[RECORD]
+id=domain.hora
+ type=domain
+name=Horā / Phalita Jyotiṣa
+name_en=Horoscope interpretation
+summary=Interpretive branch using natal charts, planetary placements, houses, aspects, yogas, and timing systems.
+confidence=HISTORICAL; TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=domain.samhita
+ type=domain
+name=Saṃhitā
+name_en=Collective and natural astrology
+summary=Traditional material concerning omens, weather, agriculture, political events, architecture, and other collective or natural topics.
+confidence=HISTORICAL; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=domain.jataka
+ type=domain
+name=Jātaka
+name_en=Natal astrology
+summary=Birth-chart interpretation based on the time and place of birth.
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=domain.prashna
+ type=domain
+name=Praśna
+name_en=Horary astrology
+summary=Interprets a chart cast for the time and place when a question is received or understood, according to a chosen school.
+confidence=TRADITIONAL-COMMON; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=domain.muhurta
+ type=domain
+name=Muhūrta
+name_en=Electional astrology
+summary=Selects a time for an intended activity using panchanga elements, ascendant, planetary conditions, and activity-specific rules.
+confidence=TRADITIONAL-COMMON; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=domain.tajika
+ type=domain
+name=Tājika
+name_en=Indo-Persianate astrology
+summary=An independent Sanskritized tradition influenced by Perso-Arabic astrological methods; includes annual horoscopy and aspects/interpretive methods differing from standard Parāśarī practice.
+confidence=HISTORICAL; SCHOOL-SPECIFIC
+[/RECORD]
+
+======================================================================
+2. HISTORICAL TEXTS AND TRADITIONS
+======================================================================
+
+[RECORD]
+id=text.vedanga_jyotisha
+ type=historical_text
+name=Vedāṅga Jyotiṣa
+attribution=Traditionally attributed to Lagadha
+period=Ancient; precise dating debated, often placed in the first millennium BCE
+scope=Timekeeping and calendric astronomy for ritual timing; not equivalent to the later twelve-sign natal horoscope system.
+notes=Contains an early luni-solar calendar framework and rules for time reckoning. The text's purpose should not be conflated with contemporary horoscope interpretation.
+confidence=HISTORICAL
+[/RECORD]
+
+[RECORD]
+id=text.surya_siddhanta
+ type=historical_text
+name=Sūrya Siddhānta
+scope=Siddhāntic mathematical astronomy, including planetary and calendrical computations.
+notes=Survives in multiple recensions and has a complex textual history. Use a specified edition and computational model when implementing formulae.
+confidence=HISTORICAL
+[/RECORD]
+
+[RECORD]
+id=text.panchasiddhantika
+ type=historical_text
+name=pañcasiddhāntikā
+author=Varāhamihira
+period=Approximately 6th century CE
+scope=Synopsis of five astronomical systems known to its author.
+confidence=HISTORICAL
+[/RECORD]
+
+[RECORD]
+id=text.brihat_jataka
+ type=historical_text
+name=Bṛhat Jātaka
+author=Varāhamihira (traditional attribution)
+period=Approximately 6th century CE
+scope=Classical horoscopic astrology.
+confidence=HISTORICAL; TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=text.brihat_samhita
+ type=historical_text
+name=Bṛhat Saṃhitā
+author=Varāhamihira (traditional attribution)
+period=Approximately 6th century CE
+scope=Encyclopedic work including astronomical, astrological, omen, seasonal, and worldly topics.
+confidence=HISTORICAL
+[/RECORD]
+
+[RECORD]
+id=text.bphs
+ type=historical_text
+name=Bṛhat Parāśara Horā Śāstra (BPHS)
+author=Traditionally attributed to Parāśara
+scope=Major source for Parāśarī natal astrology, grahas, rāśis, bhāvas, divisional charts, yogas, and daśās.
+notes=Textual transmission, chapter ordering, recensions, and dating are complex. Treat rules as edition-specific where possible; do not assume every modern online version is identical.
+confidence=TRADITIONAL-COMMON; TEXTUAL-HISTORY-DISPUTED
+[/RECORD]
+
+[RECORD]
+id=text.phaladeepika
+ type=historical_text
+name=Phaladīpikā
+author=Mantreśvara (traditional attribution)
+scope=Classical horoscopic rules and interpretation.
+confidence=HISTORICAL; TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=text.saravali
+ type=historical_text
+name=Sārāvalī
+author=Kalyāṇavarman (traditional attribution)
+scope=Classical natal astrology.
+confidence=HISTORICAL; TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=text.jataka_parijata
+ type=historical_text
+name=Jātaka Pārijāta
+author=Vaidyanātha Dīkṣita (traditional attribution)
+scope=Compendium of natal astrological principles.
+confidence=HISTORICAL; TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=text.jaimini_sutras
+ type=historical_text
+name=Jaimini Upadeśa Sūtras / Jaimini Sūtras
+author=Traditionally attributed to Jaimini
+scope=A distinct horoscopic tradition using sign aspects, kārakas, arūḍhas, and rāśi daśās.
+notes=Interpretation depends strongly on the commentary and lineage selected.
+confidence=HISTORICAL; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=text.prashna_marga
+ type=historical_text
+name=Praśna Mārga
+scope=Important Kerala-associated horary astrology text.
+confidence=HISTORICAL; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=text.tajika_neelakanthi
+ type=historical_text
+name=Tājika Nīlakaṇṭhī
+scope=Important Sanskrit text in the Tājika annual and horary tradition.
+confidence=HISTORICAL; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=school.parashari
+ type=school
+name=Parāśarī
+summary=Widely used natal astrology framework associated with BPHS; commonly employs graha aspects, bhāvas, vargas, and nakshatra-based daśās such as Vimśottarī.
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=school.jaimini
+ type=school
+name=Jaimini
+summary=Distinct framework with rāśi dṛṣṭi, chara kārakas, arūḍha padas, and sign-based daśās such as Chara Daśā.
+confidence=SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=school.tajika
+ type=school
+name=Tājika
+summary=Indo-Persianate framework, especially annual charts, with methods not reducible to Parāśarī rules.
+confidence=SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=school.nadi
+ type=school
+name=Nāḍī traditions
+summary=Multiple textual and practitioner traditions using distinctive interpretive and/or timing methods. The label does not denote one standardized method or one verified corpus.
+confidence=DISPUTED; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=school.regional
+ type=school
+name=Regional Jyotiṣa traditions
+summary=Regional calendar, muhurta, horary, naming, ritual, and interpretive practices across India. Store region, language, calendar convention, and lineage explicitly.
+confidence=TRADITIONAL-COMMON; SCHOOL-SPECIFIC
+[/RECORD]
+
+======================================================================
+3. ZODIAC (RĀŚI) REFERENCE TABLE
+======================================================================
+
+BASIC COMPUTATION
+- A 360-degree zodiac divided into 12 equal signs gives 30 degrees per rāśi.
+- In a sidereal/nirayana chart, sign placement is calculated from a selected sidereal reference/ayanāṃśa.
+- Sign boundaries are computational; sign meanings and rulership interpretations are traditional.
+
+[RECORD]
+id=rashi.mesha
+ type=rashi
+order=1
+sanskrit=मेष
+transliteration=Meṣa
+english=Aries
+start_longitude=0°
+end_longitude=30°
+modality=Movable / Chara
+element=Fire
+ruler=Mars / Maṅgala
+traditional_keywords=Initiative; assertion; beginnings; courage
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.vrishabha
+ type=rashi
+order=2
+sanskrit=वृषभ
+transliteration=Vṛṣabha
+english=Taurus
+start_longitude=30°
+end_longitude=60°
+modality=Fixed / Sthira
+element=Earth
+ruler=Venus / Śukra
+traditional_keywords=Stability; resources; persistence; comfort
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.mithuna
+ type=rashi
+order=3
+sanskrit=मिथुन
+transliteration=Mithuna
+english=Gemini
+start_longitude=60°
+end_longitude=90°
+modality=Dual / Dvisvabhāva
+element=Air
+ruler=Mercury / Budha
+traditional_keywords=Communication; learning; exchange; versatility
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.karka
+ type=rashi
+order=4
+sanskrit=कर्क
+transliteration=Karka
+english=Cancer
+start_longitude=90°
+end_longitude=120°
+modality=Movable / Chara
+element=Water
+ruler=Moon / Candra
+traditional_keywords=Care; home; protection; emotional life
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.simha
+ type=rashi
+order=5
+sanskrit=सिंह
+transliteration=Siṃha
+english=Leo
+start_longitude=120°
+end_longitude=150°
+modality=Fixed / Sthira
+element=Fire
+ruler=Sun / Sūrya
+traditional_keywords=Authority; visibility; creativity; leadership
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.kanya
+ type=rashi
+order=6
+sanskrit=कन्या
+transliteration=Kanyā
+english=Virgo
+start_longitude=150°
+end_longitude=180°
+modality=Dual / Dvisvabhāva
+element=Earth
+ruler=Mercury / Budha
+traditional_keywords=Analysis; service; craft; organization
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.tula
+ type=rashi
+order=7
+sanskrit=तुला
+transliteration=Tulā
+english=Libra
+start_longitude=180°
+end_longitude=210°
+modality=Movable / Chara
+element=Air
+ruler=Venus / Śukra
+traditional_keywords=Balance; agreements; partnership; aesthetics
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.vrischika
+ type=rashi
+order=8
+sanskrit=वृश्चिक
+transliteration=Vṛścika
+english=Scorpio
+start_longitude=210°
+end_longitude=240°
+modality=Fixed / Sthira
+element=Water
+ruler=Mars / Maṅgala
+traditional_keywords=Intensity; research; secrecy; transformation
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.dhanu
+ type=rashi
+order=9
+sanskrit=धनु
+transliteration=Dhanu
+english=Sagittarius
+start_longitude=240°
+end_longitude=270°
+modality=Dual / Dvisvabhāva
+element=Fire
+ruler=Jupiter / Guru / Bṛhaspati
+traditional_keywords=Meaning; learning; ethics; expansion
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.makara
+ type=rashi
+order=10
+sanskrit=मकर
+transliteration=Makara
+english=Capricorn
+start_longitude=270°
+end_longitude=300°
+modality=Movable / Chara
+element=Earth
+ruler=Saturn / Śani
+traditional_keywords=Responsibility; structure; endurance; work
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.kumbha
+ type=rashi
+order=11
+sanskrit=कुम्भ
+transliteration=Kumbha
+english=Aquarius
+start_longitude=300°
+end_longitude=330°
+modality=Fixed / Sthira
+element=Air
+ruler=Saturn / Śani
+traditional_keywords=Systems; groups; social structures; ideas
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=rashi.meena
+ type=rashi
+order=12
+sanskrit=मीन
+transliteration=Mīna
+english=Pisces
+start_longitude=330°
+end_longitude=360°
+modality=Dual / Dvisvabhāva
+element=Water
+ruler=Jupiter / Guru / Bṛhaspati
+traditional_keywords=Imagination; compassion; release; spirituality
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+TRADITIONAL SIGN GROUPS
+- Fire: Meṣa, Siṃha, Dhanu.
+- Earth: Vṛṣabha, Kanyā, Makara.
+- Air: Mithuna, Tulā, Kumbha.
+- Water: Karka, Vṛścika, Mīna.
+- Movable: Meṣa, Karka, Tulā, Makara.
+- Fixed: Vṛṣabha, Siṃha, Vṛścika, Kumbha.
+- Dual: Mithuna, Kanyā, Dhanu, Mīna.
+
+======================================================================
+4. NAKṢATRA REFERENCE TABLE
+======================================================================
+
+BASE MODEL
+- Common horoscope practice uses 27 equal nakṣatra divisions of the sidereal zodiac.
+- Each nakṣatra = 13°20′ (13.333333... degrees).
+- Each nakṣatra has 4 pādas; each pāda = 3°20′.
+- Some historical and specialized contexts use 28 nakṣatras, including Abhijit. Store Abhijit as an optional system extension rather than inserting it into every 27-nakṣatra sequence.
+- Deity, symbol, and interpretive keywords vary among sources and lineages. The list below gives common traditional associations, not universal facts.
+
+FIELDS: order | name | common_deity | Vimshottari_lord | common_symbol
+01 | Aśvinī | Aśvinī Kumāras | Ketu | Horse's head
+02 | Bharaṇī | Yama | Venus | Yoni / vessel
+03 | Kṛttikā | Agni | Sun | Flame / blade
+04 | Rohiṇī | Prajāpati / Brahmā | Moon | Cart / chariot
+05 | Mṛgaśīrṣa | Soma | Mars | Deer head
+06 | Ārdrā | Rudra | Rahu | Teardrop
+07 | Punarvasu | Aditi | Jupiter | Quiver / return
+08 | Puṣya | Bṛhaspati | Saturn | Lotus / udder
+09 | Āśleṣā | Nāgas | Mercury | Serpent
+10 | Maghā | Pitṛs | Ketu | Throne / palanquin
+11 | Pūrvā Phālgunī | Bhaga | Venus | Front legs of a bed / hammock
+12 | Uttarā Phālgunī | Aryaman | Sun | Back legs of a bed
+13 | Hastā | Savitṛ | Moon | Hand
+14 | Citrā | Tvaṣṭṛ / Viśvakarman | Mars | Bright jewel
+15 | Svātī | Vāyu | Rahu | Young shoot / coral
+16 | Viśākhā | Indra-Agni | Jupiter | Triumphal arch
+17 | Anurādhā | Mitra | Saturn | Lotus / staff
+18 | Jyeṣṭhā | Indra | Mercury | Earring / umbrella
+19 | Mūla | Nirṛti | Ketu | Roots / tied roots
+20 | Pūrvāṣāḍhā | Āpas | Venus | Winnowing basket / fan
+21 | Uttarāṣāḍhā | Viśvadevas | Sun | Elephant tusk / planks
+22 | Śravaṇa | Viṣṇu | Moon | Ear / three footprints
+23 | Dhaniṣṭhā | Vasus | Mars | Drum
+24 | Śatabhiṣā | Varuṇa | Rahu | Circle / hundred healers
+25 | Pūrvabhādrapadā | Aja Ekapāda | Jupiter | Two-faced figure / sword
+26 | Uttarabhādrapadā | Ahir Budhnya | Saturn | Serpent / back legs of a bed
+27 | Revatī | Pūṣan | Mercury | Fish / drum
+
+VIMŚOTTARĪ NAKṢATRA-LORD SEQUENCE
+Aśvinī=Ketu; Bharaṇī=Venus; Kṛttikā=Sun; Rohiṇī=Moon; Mṛgaśīrṣa=Mars; Ārdrā=Rahu; Punarvasu=Jupiter; Puṣya=Saturn; Āśleṣā=Mercury; then repeat the same nine-lord cycle for the next two groups of nine.
+
+OPTIONAL 28TH NAKṢATRA
+Abhijit: traditionally placed in the region between Uttarāṣāḍhā and Śravaṇa in certain systems. Its exact span and use depend on the selected source. Do not assign it a universal Vimśottarī lord without an explicit rule source.
+
+======================================================================
+5. NAVAGRAHA (NINE PLANETARY FACTORS)
+======================================================================
+
+IMPORTANT: In Jyotiṣa, the word graha is a traditional astrological category. The nine grahas include the Sun and Moon (luminaries) and the lunar nodes (mathematical points), so it is not identical to the modern astronomical list of planets.
+
+[RECORD]
+id=graha.surya
+ type=graha
+sanskrit=सूर्य
+name=Surya
+english=Sun
+class=Luminary
+weekday=Sunday
+natural_status=Often classified as a natural malefic in Parāśarī convention; intensity varies by context.
+traditional_signification=Vitality; authority; father; government; identity; visibility.
+own_sign=Siṃha
+exaltation=Meṣa 10° (common Parāśarī dignity table)
+debilitation=Tulā 10° (opposite exaltation point)
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.chandra
+ type=graha
+sanskrit=चन्द्र
+name=Chandra
+english=Moon
+class=Luminary
+weekday=Monday
+natural_status=Waxing/bright Moon is often treated as benefic; waning/dark Moon as more malefic; definitions vary.
+traditional_signification=Mind; emotion; mother; nourishment; public; fluids.
+own_sign=Karka
+exaltation=Vṛṣabha 3° (common Parāśarī dignity table)
+debilitation=Vṛścika 3°
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.mangala
+ type=graha
+sanskrit=मङ्गल
+name=Maṅgala
+english=Mars
+class=Visible planet
+weekday=Tuesday
+natural_status=Natural malefic in common Parāśarī convention.
+traditional_signification=Action; courage; conflict; siblings; land; engineering; energy.
+own_signs=Meṣa; Vṛścika
+exaltation=Makara 28°
+debilitation=Karka 28°
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.budha
+ type=graha
+sanskrit=बुध
+name=Budha
+english=Mercury
+class=Visible planet
+weekday=Wednesday
+natural_status=Often treated as adaptable/neutral; influenced by conjunction and association.
+traditional_signification=Communication; reasoning; trade; calculation; learning; writing.
+own_signs=Mithuna; Kanyā
+exaltation=Kanyā 15°
+debilitation=Mīna 15°
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.guru
+ type=graha
+sanskrit=गुरु / बृहस्पति
+name=Guru / Bṛhaspati
+english=Jupiter
+class=Visible planet
+weekday=Thursday
+natural_status=Natural benefic in common Parāśarī convention.
+traditional_signification=Wisdom; teaching; ethics; children; counsel; expansion; fortune.
+own_signs=Dhanu; Mīna
+exaltation=Karka 5°
+debilitation=Makara 5°
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.shukra
+ type=graha
+sanskrit=शुक्र
+name=Śukra
+english=Venus
+class=Visible planet
+weekday=Friday
+natural_status=Natural benefic in common Parāśarī convention.
+traditional_signification=Relationships; art; pleasure; agreements; comforts; beauty.
+own_signs=Vṛṣabha; Tulā
+exaltation=Mīna 27°
+debilitation=Kanyā 27°
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.shani
+ type=graha
+sanskrit=शनि
+name=Śani
+english=Saturn
+class=Visible planet
+weekday=Saturday
+natural_status=Natural malefic in common Parāśarī convention.
+traditional_signification=Time; duty; delay; discipline; labour; limits; endurance.
+own_signs=Makara; Kumbha
+exaltation=Tulā 20°
+debilitation=Meṣa 20°
+confidence=TRADITIONAL-COMMON
+[/RECORD]
+
+[RECORD]
+id=graha.rahu
+ type=graha
+sanskrit=राहु
+name=Rāhu
+english=Ascending lunar node / North Node
+class=Mathematical lunar node; not a physical planet
+weekday=No universally fixed weekday across all traditions
+traditional_signification=Obsession; appetite; foreignness; amplification; unconventionality; ambition.
+own_sign=Disputed / school-specific
+exaltation=Disputed; do not hard-code
+confidence=DISPUTED; SCHOOL-SPECIFIC
+[/RECORD]
+
+[RECORD]
+id=graha.ketu
+ type=graha
+sanskrit=केतु
+name=Ketu
+english=Descending lunar node / South Node
+class=Mathematical lunar node; not a physical planet
+weekday=No universally fixed weekday across all traditions
+traditional_signification=Separation; detachment; insight; renunciation; past-pattern symbolism.
+own_sign=Disputed / school-specific
+exaltation=Disputed; do not hard-code
+confidence=DISPUTED; SCHOOL-SPECIFIC
+[/RECORD]
+
+TRADITIONAL RULERSHIP SUMMARY
+Meṣa=Mars; Vṛṣabha=Venus; Mithuna=Mercury; Karka=Moon; Siṃha=Sun; Kanyā=Mercury; Tulā=Venus; Vṛścika=Mars; Dhanu=Jupiter; Makara=Saturn; Kumbha=Saturn; Mīna=Jupiter.
+
+EXALTATION/DEBILITATION NOTE
+The seven classical graha dignity points above are common Parāśarī conventions. Rāhu/Ketu dignity and sign ownership are disputed. Some systems assign additional mūlatrikoṇa ranges and compound dignity rules; obtain those from the chosen source edition rather than guessing.
+
+======================================================================
+6. BHĀVAS (TWELVE HOUSES)
+======================================================================
+
+House topics are traditional interpretive associations, not scientifically proven causal domains. The exact topic list and weighting differ by text and lineage.
+
+01 | Tanu / Lagna | Body; temperament; self-presentation; general vitality; beginnings.
+02 | Dhana | Family of origin; speech; stored wealth; food; values.
+03 | Sahaja | Siblings; courage; initiative; skills; communication; short journeys.
+04 | Sukha | Mother; home; property; vehicles; education foundations; inner comfort.
+05 | Putra | Children; creativity; learning; intelligence; mantra; speculation in some traditions.
+06 | Ari / Ripu | Debts; disputes; disease symbolism; service; competition; obstacles.
+07 | Yuvati | Marriage; spouse; contracts; business partners; public dealings.
+08 | Randhra / Āyus | Longevity symbolism; vulnerability; inheritance; hidden matters; transformation.
+09 | Dharma / Bhāgya | Teacher; father in some systems; fortune; ethics; higher learning; pilgrimage.
+10 | Karma | Profession; action; status; responsibility; public role.
+11 | Lābha | Gains; income; networks; ambitions; elder siblings.
+12 | Vyaya | Expenses; loss; retreat; sleep; foreign residence; liberation/spiritual release.
+
+COMMON HOUSE GROUPS
+- Kendras (angular): 1, 4, 7, 10.
+- Trikonas (trines): 1, 5, 9.
+- Upachayas (growth houses): 3, 6, 10, 11.
+- Dusthānas (difficult houses in many traditions): 6, 8, 12.
+- Maraka houses in many Parāśarī contexts: 2 and 7; application is highly context-specific and must not be used to predict death or frighten users.
+
+HOUSE PLACEMENT MODEL
+A common Jyotiṣa chart convention assigns whole signs from the ascendant sign as houses. Some traditions also calculate bhāva cusps and use alternative house divisions (for example, Śrīpati-style bhāva charts). Store the rāśi chart and bhāva chart separately when the chosen method requires it.
+
+======================================================================
+7. LAGNA, CHARTS, AND DIVISIONAL VARGAS
+======================================================================
+
+LAGNA / ASCENDANT
+The lagna is the zodiacal degree rising on the eastern horizon at the selected time and location. It requires accurate birth timestamp, timezone, latitude, longitude, an astronomical model, and the selected sidereal convention. A small birth-time error can change the lagna degree and, near a boundary, the rising sign or divisional placements.
+
+CHART TYPES
+- D1 / Rāśi: primary natal chart.
+- D9 / Navāṃśa: major divisional chart used in many traditions for dharma, marriage, planetary strength, and deeper assessment; meanings differ by school.
+- D10 / Daśāṃśa: career/action-related divisional chart in common practice.
+- D7 / Saptāṃśa: children/progeny-related traditional chart.
+- D12 / Dvādaśāṃśa: parental/ancestral themes in common practice.
+
+COMMON SHODASAVARGA (SIXTEEN VARGA) LIST
+1. D1 Rāśi
+2. D2 Horā
+3. D3 Drekkāṇa
+4. D4 Chaturthāṃśa / Turīyāṃśa
+5. D7 Saptāṃśa
+6. D9 Navāṃśa
+7. D10 Daśāṃśa
+8. D12 Dvādaśāṃśa
+9. D16 Ṣoḍaśāṃśa / Kalāṃśa
+10. D20 Viṃśāṃśa
+11. D24 Chaturviṃśāṃśa / Siddhāṃśa
+12. D27 Saptaviṃśāṃśa / Bhāṃśa
+13. D30 Triṃśāṃśa
+14. D40 Khavedāṃśa
+15. D45 Akṣavedāṃśa
+16. D60 Ṣaṣṭiāṃśa
+
+VARGA CAUTION
+Divisional-chart calculation methods and interpretive uses can vary. Implement a named calculation rule set and test against a known reference implementation. Do not treat D9 or any other varga as an independent replacement for D1 unless the chosen tradition explicitly says so.
+
+======================================================================
+8. GRAHA DṚṢṬI (ASPECTS) AND JĀIMINI RĀŚI DṚṢṬI
+======================================================================
+
+COMMON PARĀŚARĪ GRAHA ASPECT RULE
+- Every classical graha has a full 7th-house aspect from its position.
+- Mars additionally has special aspects to the 4th and 8th positions from itself.
+- Jupiter additionally has special aspects to the 5th and 9th positions from itself.
+- Saturn additionally has special aspects to the 3rd and 10th positions from itself.
+- Rāhu/Ketu aspect rules vary significantly among schools; configure them instead of treating one list as universal.
+- Some systems additionally consider partial aspects or aspect strength by degree.
+
+JAIMINI RĀŚI DṚṢṬI (COMMON SUMMARY)
+A separate sign-aspect framework is used in Jaimini astrology. In a common formulation, movable signs aspect fixed signs except the adjacent fixed sign; fixed signs aspect movable signs except the adjacent movable sign; dual signs aspect other dual signs. The exact rule, exceptions, and commentary must be stored with the Jaimini school profile.
+
+======================================================================
+9. PLANETARY DIGNITY, STRENGTH, AND FUNCTIONAL NATURE
+======================================================================
+
+DIGNITY TERMS
+- Uccha: exaltation.
+- Nīca: debilitation.
+- Svakṣetra: own sign.
+- Mūlatrikoṇa: special dignity range; degrees are source-dependent.
+- Mitra-kṣetra: friendly sign.
+- Śatru-kṣetra: enemy sign.
+- Sama: neutral sign.
+- Combustion (asta): traditional condition related to angular distance from the Sun; thresholds vary by planet and source.
+- Retrogression (vakra): apparent retrograde motion; interpretive strength rules differ by text.
+- Planetary war (graha-yuddha): special proximity condition between certain planets; computational and interpretive definitions vary.
+
+NATURAL VS FUNCTIONAL BENEFIC/MALIFIC
+- Natural nature describes a graha's general classification in a selected tradition.
+- Functional nature depends on the ascendant and the houses ruled by the graha.
+- A planet may be naturally benefic but functionally difficult, or naturally malefic but functionally constructive, depending on the chart and rule set.
+- Do not label a planet universally "good" or "bad" without context.
+
+SHADBALA
+A traditional sixfold planetary-strength framework. Common components:
+1. Sthāna Bala (positional strength)
+2. Dig Bala (directional strength)
+3. Kāla Bala (temporal strength)
+4. Ceṣṭā Bala (motional strength)
+5. Naisargika Bala (natural strength)
+6. Dṛk Bala (aspectual strength)
+Exact formulae, units, weighting, and thresholds must be sourced to a specific text/implementation.
+
+AṢṬAKAVARGA
+A traditional point-based framework calculating bindus in signs for planets and the ascendant, used in some schools for transit and strength assessment. Store raw bindu tables separately from interpretive conclusions. Rules vary by system and software.
+
+======================================================================
+10. YOGAS: COMMON NAMED GROUPS
+======================================================================
+
+Yoga rules are often text- and commentary-dependent. The following are common labels and simplified descriptions, not complete algorithms. Build each yoga as a separate rule record with source citation and exact conditions before coding it.
+
+- Rāja Yoga: broad class of combinations linking kendra and trikona lords, with many specific formulations.
+- Dhana Yoga: combinations involving wealth-related houses/lords, commonly 2, 5, 9, and 11; exact combinations vary.
+- Pañca Mahāpuruṣa Yogas: five named planetary yogas involving Mars, Mercury, Jupiter, Venus, or Saturn in own/exalted signs in angular houses, subject to source-specific conditions.
+- Gajakeśarī Yoga: commonly based on Jupiter in a kendra from the Moon; many texts add qualifications.
+- Budha-Āditya Yoga: Sun and Mercury conjunction; strength and combustion/context qualifications vary.
+- Candra-Maṅgala Yoga: association of Moon and Mars; interpretation differs by source.
+- Nīcabhaṅga Rāja Yoga: a class of cancellation/mitigation rules for debilitation, with many variants; avoid simplistic binary outcomes.
+- Viparīta Rāja Yoga: combinations involving lords of difficult houses in specified relationships/placements; rules vary.
+- Kemadruma Yoga: a lunar isolation condition with multiple cancellation rules in common practice.
+- Kuja / Maṅgal Doṣa: marriage-related traditional classification based on Mars placement; house counting and cancellation rules differ substantially by region and lineage. Present as a tradition-specific interpretation, never as a factual reason to reject or stigmatize a person.
+
+RULE ENGINE REQUIREMENT
+Every yoga rule should include: rule_id, school_id, source_text_id, source_reference, conditions (machine-readable), exceptions/cancellations, strength scoring method, interpretive text, confidence label, and version. Avoid generating a yoga from a name alone.
+
+======================================================================
+11. DAŚĀ SYSTEMS AND TIMING
+======================================================================
+
+DAŚĀ
+A daśā is a traditional period/timing framework. There are many systems; their starting conditions and period lengths are not interchangeable.
+
+VIMŚOTTARĪ DAŚĀ (COMMON 120-YEAR CYCLE)
+Sequence and major-period lengths:
+Ketu 7 years
+Venus 20 years
+Sun 6 years
+Moon 10 years
+Mars 7 years
+Rahu 18 years
+Jupiter 16 years
+Saturn 19 years
+Mercury 17 years
+Total = 120 years.
+
+VIMŚOTTARĪ START RULE (COMMON FORM)
+The birth Moon's nakṣatra determines the starting mahādaśā lord. The balance remaining at birth is proportional to the fraction of the nakṣatra not yet traversed, multiplied by the full period of that nakṣatra's lord. Sub-period (antardaśā), sub-sub-period (pratyantardaśā), and smaller periods are derived by the selected school's proportional sequencing rules.
+
+VIMŚOTTARĪ IMPLEMENTATION NOTES
+- Store the Moon's sidereal longitude and nakṣatra fraction at the exact birth instant.
+- Store the sequence, year-length convention, and boundary policy.
+- A daśā year may be implemented using a defined civil/solar-day convention; do not silently assume 365.2422, 365.25, or 360 days. Match the target tradition/software and document the choice.
+- Store dates as timestamps with timezone; show a human-readable local time.
+- At exact boundaries, use a deterministic half-open interval convention and test it.
+
+OTHER DAŚĀ FAMILIES (NON-EXHAUSTIVE)
+- Aṣṭottarī Daśā
+- Yoginī Daśā
+- Kālachakra Daśā
+- Chara Daśā (Jaimini; sign-based)
+- Nārāyaṇa Daśā (sign-based tradition)
+- Śūla Daśā
+- Maṇḍūka Daśā
+- Other conditional and nakṣatra daśās found in specific texts
+
+Never display one daśā as the only Indian method. Show the selected system name and source/lineage.
+
+TRANSITS / GOCHARA
+Transits compare current or selected-date graha positions with natal placements or signs. Store transit ephemeris separately from natal data. Interpretive rules (such as Saturn transit cycles or Jupiter transit rules) are school-specific.
+
+======================================================================
+12. PAÑCĀṄGA: THE FIVE LIMBS OF THE CALENDAR
+======================================================================
+
+The five limbs are Vāra, Tithi, Nakṣatra, Yoga, and Karaṇa. A Panchāṅga also commonly publishes sunrise/sunset, moonrise/moonset, planetary longitudes, ingress times, and festival observances. Daily Panchāṅga values depend on location, time zone, and the adopted sunrise/day-boundary convention.
+
+1. VĀRA (WEEKDAY)
+Seven weekdays: Ravivāra (Sunday), Somavāra (Monday), Maṅgalavāra (Tuesday), Budhavāra (Wednesday), Guruvāra/Bṛhaspativāra (Thursday), Śukravāra (Friday), Śanivāra (Saturday).
+Store the local civil date and any traditional sunrise-based day attribution separately.
+
+2. TITHI (LUNAR DAY)
+Definition: angular elongation of Moon from Sun, divided into 30 equal segments.
+Segment size: 12 degrees.
+Formula: tithi_index = floor(normalize_0_360(moon_longitude - sun_longitude) / 12) + 1.
+There are 15 tithis in Śukla Pakṣa (bright fortnight) and 15 in Kṛṣṇa Pakṣa (dark fortnight). The names run Pratipadā, Dvitīyā, Tṛtīyā, Caturthī, Pañcamī, Ṣaṣṭhī, Saptamī, Aṣṭamī, Navamī, Daśamī, Ekādaśī, Dvādaśī, Trayodaśī, Caturdaśī, and Pūrṇimā/Amāvāsyā at the full/new Moon endpoints. Tithi is an angular interval, not a fixed 24-hour day; start/end times must be computed.
+
+3. NAKṢATRA
+Definition: Moon's sidereal longitude divided into 27 equal sectors in the common model.
+Segment size: 13°20′.
+Formula: nakshatra_index = floor(normalize_0_360(moon_sidereal_longitude) / (360/27)) + 1.
+Pāda = one quarter of a nakṣatra = 3°20′.
+Some calendar and historical contexts use 28 nakṣatras or unequal/star-based definitions; use a selected model.
+
+4. YOGA
+Definition: sum of Sun and Moon longitudes, normalized to 0–360 degrees, divided into 27 equal segments.
+Segment size: 13°20′.
+Formula: yoga_index = floor(normalize_0_360(sun_sidereal_longitude + moon_sidereal_longitude) / (360/27)) + 1.
+Common sequence: Viṣkambha, Prīti, Āyuṣmān, Saubhāgya, Śobhana, Atigaṇḍa, Sukarmā, Dhṛti, Śūla, Gaṇḍa, Vṛddhi, Dhruva, Vyāghāta, Harṣaṇa, Vajra, Siddhi, Vyatīpāta, Varīyān, Parigha, Śiva, Siddha, Sādhya, Śubha, Śukla, Brahma, Indra, Vaidhṛti.
+
+5. KARAṆA
+Definition: half of a tithi, equal to 6 degrees of Moon-Sun elongation.
+Formula: karana_index = floor(normalize_0_360(moon_longitude - sun_longitude) / 6) + 1.
+There are 60 karaṇa occurrences in a lunar month and 11 karaṇa names in the common scheme: seven repeating karaṇas (Bava, Bālava, Kaulava, Taitila, Gara, Vaṇij, Viṣṭi/Bhadrā) and four fixed placements (Kiṃstughna, Śakuni, Catuṣpāda, Nāga). The sequence must be coded from a verified traditional table; do not simply cycle all 11 names.
+
+REGIONAL CALENDAR DIFFERENCES
+- Amānta and Pūrṇimānta month systems differ in how lunar months are named and bounded.
+- Solar, lunisolar, and regional calendar conventions coexist.
+- Festival observance can depend on tithi at sunrise, madhyāhna, pradoṣa, or other event-specific rules; one generic tithi-at-midnight rule is incorrect.
+- Store region, sampradāya/observance tradition, location, sunrise convention, and festival rule source.
+
+======================================================================
+13. ASTRONOMICAL CALCULATION PIPELINE
+======================================================================
+
+INPUTS REQUIRED FOR A NATAL CHART
+- Local civil birth date
+- Local civil birth time (with precision and confidence)
+- IANA timezone identifier or historically correct UTC offset
+- Latitude and longitude (decimal degrees; document geocoding source)
+- Ephemeris/model name and version
+- Geocentric/topocentric choice where relevant
+- Sidereal/tropical zodiac setting
+- Ayanāṃśa identifier and version
+- True-node or mean-node setting
+- House/bhāva system
+- Calculation convention and rounding policy
+
+CORE ANGLE OPERATIONS
+normalize_0_360(x): result in [0,360) degrees.
+normalize_signed_180(x): result in (-180,180] degrees.
+wraparound_difference(a,b): normalize_signed_180(a-b).
+
+COMMON SIDEREAL CONVERSION
+sidereal_longitude = normalize_0_360(tropical_longitude - ayanamsa).
+This equation describes the common conversion concept. The actual ayanāṃśa must come from the selected model and epoch, not a hard-coded constant.
+
+RĀŚI FROM SIDEREAL LONGITUDE
+rashi_index = floor(sidereal_longitude / 30) + 1.
+degree_in_rashi = sidereal_longitude mod 30.
+
+NAKṢATRA AND PĀDA
+nakshatra_index = floor(sidereal_longitude / (360/27)) + 1.
+nakshatra_offset = sidereal_longitude mod (360/27).
+pada_index = floor(nakshatra_offset / (10/3)) + 1.
+
+TITHI
+elongation = normalize_0_360(moon_longitude - sun_longitude).
+tithi_index = floor(elongation / 12) + 1.
+
+KARAṆA
+karana_half_tithi_index = floor(elongation / 6) + 1.
+Map that index to the verified 60-entry karaṇa sequence.
+
+YOGA
+sum_longitude = normalize_0_360(sun_longitude + moon_longitude).
+yoga_index = floor(sum_longitude / (360/27)) + 1.
+
+ASCENDANT / LAGNA
+Calculate the local sidereal time for the observation moment and location; combine with geographic latitude and the obliquity of the ecliptic to calculate the ecliptic intersection with the eastern horizon; convert to the selected sidereal zodiac. Use a validated astronomy library rather than an improvised formula. Document atmospheric/refraction assumptions if apparent horizon positions are involved.
+
+ECLIPSES AND LUNAR NODES
+Rāhu and Ketu are the ascending and descending intersections of the Moon's orbital plane with the ecliptic. Mean and true node positions differ. The selected node model affects chart results and must be stored.
+
+EPHEMERIS ENGINE
+Use a tested astronomical ephemeris (for example, Swiss Ephemeris or another documented high-precision engine) and verify licensing requirements before commercial deployment. Record ephemeris version, flags, time scale, and data files used. Do not copy proprietary ephemeris tables without permission.
+
+TIME HANDLING
+- Convert local birth time to UTC using the correct historical timezone rules.
+- Never assume all historical Indian birth times used UTC+05:30; timezone histories and local conventions changed.
+- Record whether the time is exact, rounded, family-recalled, certificate-based, or rectified.
+- Keep both the original entered time and normalized UTC instant.
+- Avoid silently changing 12-hour/24-hour formats or dates around midnight.
+
+VALIDATION
+Test chart output against at least two trusted implementations for a range of locations, dates, leap years, timezones, and boundary cases. Differences should be explained by ephemeris, ayanāṃśa, node, house, or rounding settings rather than hidden.
+
+======================================================================
+14. MUHŪRTA, PRAŚNA, VARṢAPHALA, AND RELATED MODULES
+======================================================================
+
+MUHŪRTA MODULE
+Inputs: intended activity, place, date range, local timezone, panchanga, lagna, graha positions, selected school, excluded periods, and activity-specific rules.
+Potential activity categories: marriage, travel, business launch, house entry (gṛhapraveśa), naming, education initiation, construction, ceremonies, and other tradition-specific events.
+Do not output a single universal auspicious time. Rules and exclusions vary by region, family tradition, and activity.
+
+PRAŚNA MODULE
+Inputs: question timestamp, location, chart convention, and the rule system. Some lineages also use supplementary methods such as omens, arūḍha, or special question significators. Store the exact question time policy and source.
+
+VARṢAPHALA / ANNUAL HOROSCOPY
+Annual chart traditions calculate a chart for a solar return or another defined annual reference point. Tājika systems are particularly important here. Do not conflate a Tājika annual chart with a standard Parāśarī natal daśā chart.
+
+GOCHARA MODULE
+Inputs: transit timestamp, location/timezone where required, ephemeris, ayanāṃśa, node model, natal chart, and selected transit rules. Output raw positions first and interpretations second.
+
+NAMING / JANMA NAKṢATRA MODULE
+Some regional traditions associate birth nakṣatra and pāda with syllables used in naming. Syllable tables differ by tradition and language. Never use one syllable list as universal; store source and regional language.
+
+GEMSTONE / REMEDY MODULE
+Gemstones, mantras, donations, fasting, pūjā, and other remedial recommendations are tradition-dependent religious/cultural practices. The app should not guarantee outcomes, exploit fear, recommend expensive purchases under pressure, or replace professional medical/financial/legal help.
+
+======================================================================
+15. APP DATA MODEL: RECOMMENDED ENTITIES AND RELATIONSHIPS
+======================================================================
+
+The text file is a seed reference. For a production application, parse these records into normalized tables or document collections. Keep stable IDs and version every ruleset.
+
+ENTITY: SourceText
+Fields: source_text_id, title_original, title_transliterated, author_traditional, approximate_period, edition, translator, publisher, publication_year, chapter, verse_or_page, source_url, rights_status, notes, confidence.
+
+ENTITY: Tradition / School
+Fields: school_id, name, region, language, source_text_ids, default_ayanamsa, default_node_model, default_house_system, default_dasha, rule_version, notes.
+
+ENTITY: CalculationProfile
+Fields: profile_id, ephemeris_name, ephemeris_version, zodiac_type, ayanamsa_id, node_model, house_system, time_scale, year_length, sunrise_rule, rounding_precision, effective_date.
+
+ENTITY: CelestialBody / Graha
+Fields: graha_id, Sanskrit_name, transliteration, English_name, astronomical_class, traditional_nature, weekday, sign_rulerships, dignity_rules, interpretive_tags.
+
+ENTITY: Rashi
+Fields: rashi_id, order, Sanskrit_name, transliteration, English_name, start_degree, end_degree, element, modality, ruler_id, keywords.
+
+ENTITY: Nakshatra
+Fields: nakshatra_id, order, Sanskrit_name, transliteration, start_degree, end_degree, pada_count, deity, symbol, vimshottari_lord_id, optional_28th_flag, source_id.
+
+ENTITY: Bhava
+Fields: bhava_number, Sanskrit_name, transliteration, topic_tags, natural_groups, source_id, school_id.
+
+ENTITY: Chart
+Fields: chart_id, person_id, chart_type, birth_datetime_local, birth_datetime_utc, timezone_id, latitude, longitude, time_accuracy, location_accuracy, calculation_profile_id, generated_at, engine_version.
+
+ENTITY: ChartPlacement
+Fields: chart_id, object_id, object_type, tropical_longitude, sidereal_longitude, rashi_id, degree_in_rashi, nakshatra_id, pada, retrograde, combust, speed, bhava_number, dignity_id.
+
+ENTITY: VargaChart
+Fields: chart_id, varga_code, varga_method, placements, source_id, school_id.
+
+ENTITY: DashaPeriod
+Fields: chart_id, dasha_system_id, level, lord_or_sign_id, start_utc, end_utc, calculation_rule_version, year_length.
+
+ENTITY: PanchangaDay
+Fields: local_date, location_id, timezone_id, sunrise_utc, sunset_utc, tithi_start_end, nakshatra_start_end, yoga_start_end, karana_start_end, vara, calculation_profile_id, regional_calendar_id.
+
+ENTITY: Rule
+Fields: rule_id, rule_name, school_id, source_text_id, source_location, conditions_json, exceptions_json, weighting, interpretation_template_id, confidence, version, effective_from, effective_to.
+
+ENTITY: Interpretation
+Fields: interpretation_id, chart_id, rule_id, language, text, severity, uncertainty_note, generated_at, user_visibility.
+
+ENTITY: Location
+Fields: location_id, display_name, latitude, longitude, altitude, timezone_id, geocoding_source.
+
+ENTITY: Localization
+Fields: term_id, Sanskrit, IAST, Devanagari, Bengali, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Gujarati, English, language_variant, source_id.
+
+RELATIONSHIPS
+- A CalculationProfile is referenced by every generated Chart and PanchangaDay.
+- A Chart has many ChartPlacements, VargaCharts, and DashaPeriods.
+- A Rule belongs to one named School and one or more SourceText references.
+- An Interpretation must point to the exact Rule version that generated it.
+- A Tradition can define different calculation defaults without changing the raw source record.
+- A user can compare two CalculationProfiles for the same birth data without overwriting the original chart.
+
+======================================================================
+16. REQUIRED QUALITY CONTROLS FOR A REAL APPLICATION
+======================================================================
+
+1. RULE PROVENANCE: Every predictive rule must cite a text and exact location (chapter/verse/page) or be explicitly labelled contemporary practitioner convention.
+2. VERSIONING: Rules, translations, ayanāṃśa algorithms, ephemerides, and regional calendars need version IDs.
+3. REPRODUCIBILITY: Save all chart inputs and calculation flags so the same chart can be regenerated.
+4. UNCERTAINTY: Show birth-time uncertainty and boundary warnings. Do not present a rectified time as measured fact.
+5. MULTI-SCHOOL SUPPORT: Let the user choose Parāśarī, Jaimini, Tājika, regional or custom profile; show which one is active.
+6. LANGUAGE SUPPORT: Sanskrit and IAST should be stored independently from display translations. Translation should not replace the original term.
+7. EXPLAINABILITY: A prediction should show the factors/rules invoked, not just an unexplained sentence.
+8. NO FATALISM: Avoid deterministic claims about death, disease, infertility, divorce, criminality, or inevitable disaster.
+9. PRIVACY: Birth date, time, and place are personal data. Minimize collection, encrypt stored profiles, and provide deletion/export controls.
+10. SAFETY: Astrology must not diagnose or treat illness, replace emergency care, or direct users to stop medication or professional treatment.
+11. FAIRNESS: Do not score a person's worth or eligibility for marriage, employment, education, or services using chart factors.
+12. COMMERCIAL ETHICS: Do not use frightening predictions to pressure users into paid remedies, gemstone purchases, subscriptions, or consultations.
+
+======================================================================
+17. TEST CASES AND COMPUTATIONAL CHECKS
+======================================================================
+
+UNIT TESTS
+- normalize_0_360(-1) returns 359.
+- normalize_0_360(360) returns 0.
+- Rāśi boundaries: 0°00′ belongs to Meṣa; 29°59′59″ belongs to Meṣa; 30°00′ belongs to Vṛṣabha.
+- Nakṣatra boundaries: 0° belongs to Aśvinī; 13°20′ belongs to Bharaṇī under the 27-equal-sector model.
+- Pāda boundaries: 0° belongs to pāda 1; 3°20′ begins pāda 2.
+- Tithi boundaries: 0° elongation begins tithi 1; 12° begins tithi 2; 180° begins the 16th half-tithi occurrence.
+- Yoga wraps correctly when Sun + Moon longitude exceeds 360°.
+- Vimśottarī major-period sum is exactly 120 years.
+- The 27 nakṣatra Vimśottarī-lord mapping repeats three complete nine-lord sequences.
+- Karaṇa mapping contains exactly 60 half-tithi occurrences with the correct seven-repeat/four-fixed pattern.
+
+INTEGRATION TESTS
+- Same UTC instant at different display timezones preserves astronomical positions but changes local display date/time where appropriate.
+- A change in ayanāṃśa may change sidereal longitudes/sign boundaries but must not change stored tropical longitudes.
+- Mean-node and true-node profiles may differ; both results must be reproducible.
+- A birth time close to lagna or varga boundary must display a time-sensitivity warning.
+- Panchāṅga start/end events crossing local midnight must be assigned according to the configured regional day rule, not a universal midnight rule.
+
+======================================================================
+18. GLOSSARY
+======================================================================
+
+Ayanāṃśa: Angular offset used to relate tropical and sidereal zodiac reference frames.
+Bhāva: House or domain of life in a horoscope.
+Bindu: Point counted in Aṣṭakavarga.
+Daśā: Period or timing system.
+Dṛṣṭi: Aspect or special mode of viewing.
+Gaṇita: Calculation/mathematical astronomy.
+Gocharā: Transit.
+Graha: Grasping celestial factor in Jyotiṣa; not exactly synonymous with modern planet.
+Horā: Horoscopic astrology; also a division/technical term in particular contexts.
+Janma Nakṣatra: Nakṣatra occupied by the Moon at birth in the selected model.
+Karaṇa: Half-tithi.
+Kuṇḍalī: Horoscope/chart.
+Lagna: Ascendant.
+Mahādaśā: Main period in a daśā system.
+Muhūrta: Electional time; also a traditional time unit in other contexts.
+Nakṣatra: Lunar mansion/asterism division.
+Nirayana: Sidereal zodiac framework.
+Pañcāṅga: Almanac or five-limbed calendar.
+Pāda: Quarter of a nakṣatra.
+Praśna: Horary/question astrology.
+Rāśi: Zodiac sign.
+Saṃhitā: A broad textual genre; in Jyotiṣa, often natural/collective astrology.
+Śadbala: Sixfold planetary strength system.
+Siddhānta: Astronomical treatise/system.
+Tithi: Lunar day defined by Sun-Moon angular separation.
+Varga: Divisional chart.
+Vimśottarī: A 120-year nakṣatra-based daśā system.
+Yoga: In Pañcāṅga, one of 27 segments derived from the sum of Sun and Moon longitudes; the word has other meanings elsewhere.
+
+======================================================================
+19. REFERENCE SOURCES AND FURTHER READING
+======================================================================
+
+The following references informed the historical framing and computational sections. These references are starting points, not a complete bibliography. Check editions, translations, and reuse rights before importing source text into a commercial app.
+
+1. Martin Gansten, “Astrology,” Oxford Bibliographies in Hinduism (2014). Discusses Jyotiḥśāstra as including gaṇita and phalita, and outlines horā, saṃhitā, jātaka, muhūrta, praśna, and Tājika.
+   https://academic.oup.com/reference/62357/reference-article-abstract/554513393
+
+2. India Meteorological Department, Positional Astronomy Centre, Rashtriya Panchang — Preface. Describes the official almanac's astronomical data, tithi, nakṣatra, yoga, karaṇa, nirayana longitudes, and multilingual publication.
+   https://packolkata.imd.gov.in/panchang/or/preface
+
+3. India Meteorological Department, Rashtriya Panchang — Explanation of Panchang elements and associated calendar data.
+   https://packolkata.imd.gov.in/panchang/or/explanation
+
+4. India Meteorological Department, Positional Astronomy Centre — History of the Indian calendar reform and national ephemeris work.
+   https://packolkata.imd.gov.in/history.php
+
+5. K. D. Abhyankar, “Misidentification of Some Indian Nakṣatras,” Indian Journal of History of Science. Discusses historical 27/28 nakṣatra systems and the conventional equal divisions.
+   https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol26_1_1_KDAbhyankar.pdf
+
+6. R. Beinorius, “Lunar Constellations (Nakṣatras) and Name Giving Tradition in Ancient India,” Polish Academy of Sciences journal article. Discusses Vedic nakṣatra lists and deities.
+   https://journals.pan.pl/Content/129895/PDF/1_ROrient%2076%20z.%202-23%202Beinorius.pdf
+
+7. S. K. Chatterjee, “Indian Calendars,” Cambridge University Press proceedings. Historical overview of the Vedāṅga Jyotiṣa calendar and later calendar traditions.
+   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf/indian_calendars.pdf
+
+8. Swiss Ephemeris documentation, Sidereal Ephemerides for Astrology. Explains ayanāṃśa settings and the history of the Lahiri/Chitrapaksha convention. Verify license terms before commercial use.
+   https://www.astro.com/swisseph-download/doc/swisseph.pdf
+
+9. NASA GSFC, “Calendars and their History,” Indian Calendar section. Notes the 1957 calendar reform and continuing regional variation.
+   https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html
+
+10. S. N. Sen, “Planetary Theories in Sanskrit Astronomical Texts,” Cambridge University Press. Historical discussion of mathematical planetary theory in Sanskrit astronomy.
+    https://www.cambridge.org/core/journals/international-astronomical-union-colloquium/article/planetary-theories-in-sanskrit-astronomical-texts/5A04508548B23EBD518F26D2504E06C3
+
+======================================================================
+20. NEXT DATA EXPANSION ROADMAP
+======================================================================
+
+This v1 file gives an organized foundation. To build a genuinely extensive database, expand in separately versioned modules:
+
+A. Complete graha friendship tables, temporary friendship, compound relationship, mūlatrikoṇa ranges, combustion thresholds, retrogression rules, and planetary-war rules — all tied to named source editions.
+B. Full 16-varga calculation algorithms and divisional-chart dignity rules.
+C. Full Parāśarī yoga catalogue with conditions, exceptions, cancellations, strength scoring, and citations.
+D. Full Vimśottarī sub-period and alternative daśā algorithms, with deterministic date arithmetic.
+E. Jaimini chara kārakas, arūḍha padas, argalā, rāśi dṛṣṭi, and Chara/Nārāyaṇa daśā calculation variants.
+F. Tājika annual charts, aspects, sahamas, and year-lord methods.
+G. Regional pañcāṅga conventions, month systems, festival observance rules, and local-language terminology.
+H. Muhūrta rules by activity and region.
+I. Praśna rules by lineage.
+J. Sanskrit text corpus, normalized verse records, multiple translations, commentary links, and copyright metadata.
+K. Verified test charts and ephemeris comparison suite.
+
+Do not fill these modules with unsourced internet snippets. Each additional rule should have an exact textual source, a named school, a calculation specification, and a confidence label.
+
+END OF FILE

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: suprastro-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/system/health
+    envVars:
+      - key: SUPRASTRO_WEB_MODE
+        value: "true"
+      - key: SUPRASTRO_WEB_ORIGINS
+        value: "https://suprastro-app.studydesk-web.workers.dev,https://suprastro.studydesk-web.workers.dev"
+      - key: SUPRASTRO_JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: suprastro-db
+          property: connectionString
+
+databases:
+  - name: suprastro-db
+    plan: free
