@@ -209,7 +209,8 @@ def search_knowledge_bm25(
     filter_sql = (" AND " + " AND ".join(where_clauses)) if where_clauses else ""
 
     ranked_ids: list[tuple[str, float]] = []
-    if analysis and analysis["fts_expression"]:
+    is_sqlite = session.bind is not None and session.bind.dialect.name == "sqlite"
+    if is_sqlite and analysis and analysis["fts_expression"]:
         params["fts_q"] = analysis["fts_expression"]
         try:
             sql = text(
@@ -224,6 +225,7 @@ def search_knowledge_bm25(
             )
             ranked_ids = [(r[0], float(r[1])) for r in session.execute(sql, params).fetchall()]
         except Exception:
+            session.rollback()
             ranked_ids = []
 
     if ranked_ids:
