@@ -106,3 +106,13 @@ app.include_router(system.router)
 app.include_router(regional.router, prefix="/api")
 app.include_router(assistant.router)
 app.include_router(personal_ai.router)
+
+
+@app.get("/health")
+def container_health():
+    from app.db.database import SessionLocal
+    with SessionLocal() as db:
+        res = system.health(db)
+        if res.get("status") != "ok":
+            return JSONResponse(status_code=503, content=res)
+        return res
